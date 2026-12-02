@@ -40,6 +40,7 @@ const include = [
   "companion/**/*.test.ts",
   "enterprise/**/*.test.ts",
   "connector/**/*.test.ts",
+  "im-bridge/**/*.test.ts",
   "scripts/**/*.test.mjs",
   "scripts/**/*.test.ts",
 ];

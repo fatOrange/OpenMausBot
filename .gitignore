@@ -43,3 +43,5 @@ deploy/podman/.env
 deploy/podman/.env.*
 !deploy/podman/.env.example
 /.env
+im-bridge/config.yaml
+.im-bridge-data/

@@ -25,7 +25,8 @@
     "server",
     "companion",
     "enterprise",
-    "connector"
+    "connector",
+    "im-bridge"
   ],
   "exclude": [
     "server/drivers/pi-mcp-extension.ts"

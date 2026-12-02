@@ -1,0 +1,88 @@
+openmaus:
+  baseUrl: "http://127.0.0.1:8799"
+  # Optional: separate webhook receiver origin when Bot API runs on another port (e.g. 8800)
+  # hooksBaseUrl: "http://127.0.0.1:8800"
+  # Paired session token for Owner DMs (recommended: tokenFile from `pnpm omb connect ... --out ~/.openmausbot-bridge-token`)
+  # Or export OPENMAUSBOT_TOKEN=... / OPENMAUSBOT_TOKEN_FILE=...
+  # tokenFile: "~/.openmausbot-bridge-token"
+  # token: "your_paired_session_token"
+  defaultBot: "MausBot"
+  # Required for sandboxed chats (groups and non-admin DMs). Never use an "Acts as me" key here.
+  botApiKeys: {}
+    # "<botId_or_name>": "bak_..."
+  turnTimeoutMs: 180000
+
+bridge:
+  dataDir: "./.im-bridge-data"
+  debounceMs: 1500
+  workingNoticeMs: 12000
+
+onebot:
+  enabled: true
+  # reverse_ws: SnowLuma / NapCat connects to im-bridge (recommended)
+  # forward_ws: im-bridge connects to SnowLuma / NapCat
+  mode: "reverse_ws"
+  host: "127.0.0.1"
+  port: 8643
+  path: "/onebot/v11/ws"
+  # forwardUrl: "ws://127.0.0.1:3001"
+  # Required if host is non-loopback (or set ONEBOT_ACCESS_TOKEN)
+  accessToken: "replace-with-strong-random-token"
+  reconnectSendWaitMs: 8000
+  rpcTimeoutMs: 15000
+
+  # Fail-closed access policy (Hermes style)
+  dmPolicy: "allowlist"
+  allowAllUsers: false
+  adminUsers:
+    - "123456789" # Your own QQ number -> Owner channel
+  allowFrom: []
+
+  groupPolicy: "allowlist"
+  groupAllowFrom:
+    - "987654321" # Allowed QQ group ID -> Sandbox Bot API channel
+  requireMention: true
+  triggerPrefixes: []
+
+  perChatRateLimit:
+    maxRequests: 10
+    windowMs: 60000
+  perMemberSoftLimit:
+    maxRequests: 6
+    windowMs: 60000
+
+  # SSRF protection allowlist for self-hosted NapCat/SnowLuma media URLs on LAN/Tailscale
+  allowCidrs:
+    - "127.0.0.0/8"
+  maxDownloadBytes: 10485760
+
+  # Two-tier reply policy: <= 400 chars as plain text, > 400 chars rendered as PNG card (0 disables)
+  textImageThreshold: 400
+  maxImageBytes: 2097152
+
+  writeGate:
+    maxPerMinute: 12
+    maxPerDay: 200
+    # homeChannel:
+    #   chatType: "dm"
+    #   peerId: "123456789"
+
+ilink:
+  enabled: false
+  # Run `pnpm im-bridge:weixin-login` to scan QR and save credentials under bridge.dataDir/weixin/accounts/
+  # accountId: "your_ilink_bot_id"
+  # token: "optional_override_token" # or WEIXIN_TOKEN env
+  baseUrl: "https://ilinkai.weixin.qq.com"
+  cdnBaseUrl: "https://novac2c.cdn.weixin.qq.com/c2c"
+  dmPolicy: "allowlist"
+  allowAllUsers: false
+  adminUsers:
+    # - "your_ilink_user_id" # Your personal WeChat user id -> Owner channel
+  allowFrom: []
+  groupPolicy: "disabled"
+  groupAllowFrom: []
+  requireMention: false
+  triggerPrefixes: []
+  maxChunkChars: 2000
+  sendChunkDelayMs: 300
+  typingEnabled: true
